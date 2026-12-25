@@ -1,0 +1,13 @@
+# Self-hosted n8n for local development. n8n Cloud works too.
+services:
+  n8n:
+    image: n8nio/n8n:stable
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto # the signature check uses timingSafeEqual
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/workflows:ro
+volumes:
+  n8n_data:

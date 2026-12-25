@@ -1,0 +1,47 @@
+{
+  "id": "lendloopErrors",
+  "name": "LendLoop - error alert",
+  "nodes": [
+    {
+      "id": "error-trigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "alert-(mock)",
+      "name": "Alert (mock)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Replace with an Email or Slack node so failures reach a person.\nconst e = $input.first().json;\nconst message = `[LendLoop] workflow \"${e.workflow?.name}\" failed at \"${e.execution?.lastNodeExecuted}\": ${e.execution?.error?.message ?? e.trigger?.error?.message}`;\nconsole.error(message);\nreturn [{ json: { message, url: e.execution?.url } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Alert (mock)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

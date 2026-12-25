@@ -1,0 +1,19 @@
+:root { color-scheme: light dark; --line: #8884; --accent: #1668a8; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; }
+header { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+nav { display: flex; gap: 1rem; align-items: center; }
+.brand { font-weight: 700; text-decoration: none; color: inherit; }
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+button, input, select, textarea { font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 6px; }
+button { cursor: pointer; background: var(--accent); color: #fff; }
+button.quiet, .tabs button { background: transparent; color: inherit; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.cards { list-style: none; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.cards > li { border: 1px solid var(--line); border-radius: 10px; padding: .75rem; display: flex; flex-direction: column; gap: .35rem; align-items: flex-start; }
+.cards p { margin: 0; }
+.badge { font-style: normal; font-size: .75rem; border: 1px solid var(--accent); border-radius: 99px; padding: 0 .4rem; }
+.activity { font-size: .8rem; opacity: .75; margin: 0; padding-left: 1rem; }
+.error { color: #c0362c; }
